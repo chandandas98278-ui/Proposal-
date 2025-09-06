@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Proposal 💖</title>
+  <style>
+    body{
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#ffe6f0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      color:#333;
+    }
+    .container{
+      background:#fff;
+      padding:25px;
+      border-radius:20px;
+      width:90%;
+      max-width:500px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      text-align:center;
+    }
+    h1{color:#e60073;margin-bottom:10px;}
+    p{margin:10px 0;}
+    .btn{
+      background:#e60073;
+      color:#fff;
+      border:none;
+      padding:10px 20px;
+      border-radius:10px;
+      cursor:pointer;
+      margin:10px;
+      font-size:16px;
+      transition:0.2s;
+    }
+    .btn:hover{opacity:0.9;}
+    .step{display:none;}
+    .step.active{display:block;}
+    #noBtn{background:#ccc;color:#333;}
+    .timeline{text-align:left;margin-top:20px;}
+    .tile{
+      background:#ffe6f0;
+      padding:12px;
+      border-radius:10px;
+      margin:10px 0;
+      font-size:15px;
+    }
+    #countdown{
+      font-size:20px;
+      font-weight:bold;
+      color:#e60073;
+      margin:15px 0;
+    }
+    .modal{
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      background:rgba(0,0,0,0.5);
+      display:none;
+      justify-content:center;
+      align-items:center;
+    }
+    .modal-content{
+      background:#fff;
+      padding:20px;
+      border-radius:15px;
+      text-align:center;
+      width:80%;
+      max-width:400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Step 1 -->
+    <div id="step1" class="step active">
+      <h1>Can you be my Madam Jii? 💕</h1>
+      <p>A tiny request from someone who loves you 💖</p>
+      <button class="btn" onclick="nextStep(2)">Yes 😍</button>
+      <button class="btn" id="noBtn">No 🙃</button>
+    </div><!-- Step 2 -->
+<div id="step2" class="step">
+  <h1>Thank you Madam Jii 💖</h1>
+  <p>Choose our special date 🗓️</p>
+  <input type="date" id="dateInput" />
+  <br>
+  <button class="btn" onclick="setDate()">Ok 😘</button>
+</div>
+
+<!-- Step 3 -->
+<div id="step3" class="step">
+  <h1>Counting down to our day 💞</h1>
+  <div id="countdown">--d --h --m --s</div>
+  <div class="timeline">
+    <div class="tile">🌅 Morning Football Day</div>
+    <div class="tile">🥞 Breakfast Together</div>
+    <div class="tile">🌸 Romantic Outing</div>
+    <div class="tile">🎁 A Special Gift</div>
+    <div class="tile">🕯️ Candlelight Dinner</div>
+    <div class="tile">💤 Ending the Night</div>
+  </div>
+  <button class="btn" onclick="showModal()">Click here for a surprise 🎁</button>
+</div>
+
+  </div>  <!-- Surprise Modal -->  <div id="surpriseModal" class="modal">
+    <div class="modal-content">
+      <h2>I Love You Forever 💍</h2>
+      <p>You are my everything, my always, my forever. 💖</p>
+      <button class="btn" onclick="closeModal()">Close 🫶</button>
+    </div>
+  </div>  <script>
+    function nextStep(n){
+      document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+      document.getElementById('step'+n).classList.add('active');
+    }
+
+    // No button runs away
+    document.getElementById('noBtn').addEventListener('mouseenter',()=>{
+      const btn=document.getElementById('noBtn');
+      btn.style.position='relative';
+      btn.style.top=Math.random()*60-30+'px';
+      btn.style.left=Math.random()*60-30+'px';
+    });
+
+    let countdownInterval;
+    function setDate(){
+      const date=document.getElementById('dateInput').value;
+      if(!date){alert('Please choose a date 😍');return;}
+      nextStep(3);
+      const target=new Date(date).getTime();
+      countdownInterval=setInterval(()=>{
+        const now=new Date().getTime();
+        const distance=target-now;
+        if(distance<0){document.getElementById('countdown').innerText='It’s today! 🎉';return;}
+        const d=Math.floor(distance/(1000*60*60*24));
+        const h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        const m=Math.floor((distance%(1000*60*60))/(1000*60));
+        const s=Math.floor((distance%(1000*60))/1000);
+        document.getElementById('countdown').innerText=`${d}d ${h}h ${m}m ${s}s`;
+      },1000);
+    }
+
+    function showModal(){document.getElementById('surpriseModal').style.display='flex';}
+    function closeModal(){document.getElementById('surpriseModal').style.display='none';}
+  </script></body>
+</html>
